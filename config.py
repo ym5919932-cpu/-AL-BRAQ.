@@ -21,4 +21,4 @@ DISCORD_INVITE = os.environ.get("DISCORD_INVITE", "https://discord.gg/cxx")
 
 # فيديو شرح الدخول: ضع رابط التضمين من يوتيوب (مثال: https://www.youtube.com/embed/XXXXXXXX)
 # أو رابط ملف mp4 مباشر، أو اتركه فارغاً وسيظهر مكان الفيديو فاضي
-HOWTO_VIDEO = os.environ.get("HOWTO_VIDEO", "https://www.tiktok.com/@mt_518_rt/video/7713815083402480916?is_from_webapp=1&sender_device=pc&web_id=7649102734814266888")
+HOWTO_VIDEO = os.environ.get("HOWTO_VIDEO", "https://www.youtube.com/watch?v=scLHiHHABfo")
