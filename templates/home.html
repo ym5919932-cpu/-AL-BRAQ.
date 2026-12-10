@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}الرئيسية{% endblock %}
+{% block body %}
+<header class="hero">
+  <h1>دولة برق</h1>
+  <p>قدّم على الانضمام، وتابع طلبك، وشوف وش حققت الدولة.</p>
+  <a class="btn" href="{{ url_for('apply') }}">قدّم الآن</a>
+  <a class="btn ghost" href="{{ discord_invite }}" target="_blank" rel="noopener">ديسكورد برق</a>
+</header>
+<div class="grid">{% for label, n in stats.items() %}<div class="stat"><b data-count="{{ n }}">{{ n }}</b>{{ label }}</div>{% endfor %}</div>
+<h2 class="sec">آخر الإنجازات</h2>{% include "timeline.html" %}
+<h2 class="sec">قيادة الدولة</h2>
+<div class="grid">{% for k, s in staff_list.items() %}<div class="leader"><b>{{ s.name }}</b>{{ s.role }}</div>{% endfor %}</div>
+{% endblock %}

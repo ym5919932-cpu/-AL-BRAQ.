@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}التقديم{% endblock %}
+{% block body %}
+<div class="card">
+  <h1>صفحة التقديم</h1>
+  <form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>الاسم</label><input name="name" required maxlength="60">
+    <label>يوزر ديسكورد</label><input name="discord" required maxlength="60">
+    <label>العمر</label><input name="age" type="number" min="8" max="99" required>
+    <label>عرّف عن نفسك ولماذا تريد الانضمام؟</label><textarea name="about" required maxlength="1500"></textarea>
+    <button type="submit">إرسال الطلب</button>
+  </form>
+</div>
+{% endblock %}

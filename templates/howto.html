@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}كيف تدخل الموقع{% endblock %}
+{% block body %}
+<div class="card">
+  <h1>كيف تدخل الموقع؟</h1>
+  <div class="video">
+  {% if howto_video and howto_video.endswith('.mp4') %}
+    <video controls src="{{ howto_video }}"></video>
+  {% elif howto_video %}
+    <iframe src="{{ howto_video }}" allowfullscreen></iframe>
+  {% else %}
+    <div class="novideo">🎬 مكان فيديو الشرح (حط الرابط في HOWTO_VIDEO داخل config.py)</div>
+  {% endif %}
+  </div>
+  <ol>
+    <li>شاهد الفيديو أعلاه.</li>
+    <li>اضغط على <b>التقديم</b> من القائمة العلوية وعبّي النموذج.</li>
+    <li>بعد الإرسال يظهر لك <b>رقم الطلب</b> ورابط <b>ديسكورد برق</b> ({{ discord_invite }}).</li>
+    <li>ادخل الديسكورد وانتظر رد الحاكم أو النواب.</li>
+    <li>تابع حالة طلبك من <b>متابعة طلبي</b>.</li>
+  </ol>
+</div>
+{% endblock %}

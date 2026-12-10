@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% block title %}لوحة الإدارة{% endblock %}
+{% block body %}
+<div class="card">
+  <h1>أهلاً {{ me.name }} <small style="color:var(--mut);font-size:16px">({{ me.role }})</small></h1>
+  <div class="grid">
+    <div class="stat"><b>{{ stats.apps }}</b>كل التقديمات</div>
+    <div class="stat"><b>{{ stats.pending }}</b>قيد المراجعة</div>
+    <div class="stat"><b>{{ stats.accepted }}</b>مقبول</div>
+  </div>
+</div>
+
+{% macro actions(kind, r, yes, no) %}
+<form method="post" action="{{ url_for('decide', kind=kind, rid=r.id) }}" style="display:inline"><input type="hidden" name="csrf" value="{{ csrf }}">
+  <button class="btn ok sm" name="status" value="{{ yes }}">{{ yes }}</button>
+  <button class="btn no sm" name="status" value="{{ no }}">{{ no }}</button>
+</form>
+{% if me.role == 'الحاكم' %}
+<form method="post" action="{{ url_for('delete', kind=kind, rid=r.id) }}" style="display:inline" onsubmit="return confirm('حذف الطلب؟')"><input type="hidden" name="csrf" value="{{ csrf }}">
+  <button class="btn sm" style="background:#444;color:#fff">حذف</button>
+</form>
+{% endif %}
+{% endmacro %}
+
+<div class="card"><h2>طلبات التقديم</h2><div class="table-wrap">
+<table><tr><th>#</th><th>الاسم</th><th>ديسكورد</th><th>العمر</th><th>النبذة</th><th>الحالة</th><th>إجراء</th></tr>
+{% for a in apps_ %}
+<tr><td>{{ a.id }}</td><td>{{ a.name }}</td><td>{{ a.discord }}</td><td>{{ a.age }}</td><td>{{ a.about }}</td>
+<td><span class="tag">{{ a.status }}</span>{% if a.decided_by %}<br><small>{{ a.decided_by }}</small>{% endif %}</td>
+<td>{{ actions('applications', a, 'مقبول', 'مرفوض') }}</td></tr>
+{% else %}<tr><td colspan="7">لا توجد طلبات</td></tr>{% endfor %}
+</table></div></div>
+
+<div class="card"><h2>الإنجازات</h2>
+<form method="post" action="{{ url_for('add_achievement') }}"><input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>عنوان الإنجاز</label><input name="title" required maxlength="100">
+  <label>التفاصيل</label><textarea name="details" maxlength="600"></textarea>
+  <button>نشر الإنجاز</button>
+</form>
+{% for i in items %}<form method="post" action="{{ url_for('delete_achievement', aid=i.id) }}" onsubmit="return confirm('حذف الإنجاز؟')"><input type="hidden" name="csrf" value="{{ csrf }}">
+  {{ i.title }} <button class="btn no sm">حذف</button></form>{% endfor %}
+</div>
+<a class="btn" href="{{ url_for('logout') }}">تسجيل خروج</a>
+{% endblock %}

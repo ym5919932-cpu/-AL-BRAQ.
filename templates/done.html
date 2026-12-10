@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}تم الإرسال{% endblock %}
+{% block body %}
+<div class="card" style="text-align:center">
+  <h1>تم إرسال طلبك ✅</h1>
+  <p>رقم طلبك: <b style="font-size:24px;color:var(--gold)">{{ rid }}</b><br>احتفظ به لمتابعة الحالة.</p>
+  <p>الحين ادخل ديسكورد برق عشان تكمل:</p>
+  <a class="btn" href="{{ invite }}" target="_blank" rel="noopener">دخول ديسكورد برق</a>
+  <a class="btn" href="{{ url_for('howto') }}" style="background:var(--line);color:var(--txt)">شرح الدخول</a>
+</div>
+{% endblock %}

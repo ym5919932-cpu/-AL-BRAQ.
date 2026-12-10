@@ -1,0 +1,4 @@
+<ul class="timeline">
+{% for i in items %}<li><time>{{ i.day }}</time><h3>{{ i.title }}</h3><p>{{ i.details }}</p></li>
+{% else %}<li>ما انضافت إنجازات للحين.</li>{% endfor %}
+</ul>
